@@ -1,13 +1,12 @@
 # Somestuff Launcher
 
-A parameter-only static launcher for SomestuffV2 and Nexus. It checks the public GitHub API for the latest main-branch commit at launch, then opens that exact revision from jsDelivr. The page contains no home screen or toolbar.
+The jsDelivr entry point is launcher.svg. It is a parameter-only SVG that checks the public GitHub API for the latest main-branch commit, then opens that exact revision from jsDelivr.
 
-SomestuffV2:
-- ?app=somestuffv2&page=gmes (replace gmes with a page name).
+- SomestuffV2: ?app=somestuffv2&page=gmes (substitute the page name).
+- Nexus: one nexus= parameter accepts either an encoded full Nexus SVG URL or encoded query-string-plus-hash.
+- The app iframe points directly to jsDelivr; no Netlify fallback is used.
 
-Nexus:
-- One parameter, nexus, accepts either the whole Nexus embed SVG URL or its query string and optional hash.
-- Example options and target: httpbridge=1&httpbridgews=1&longpollws=1&restrict=skribbl.io&sseproxy=1#skribbl.io
-- URL-encode the value so its ampersands and hash stay within the nexus parameter. A complete URL's old commit is discarded and replaced with the latest SHA.
+Example Nexus settings before URL-encoding the full value:
+httpbridge=1&httpbridgews=1&longpollws=1&restrict=skribbl.io&sseproxy=1#skribbl.io
 
-Both apps load directly from jsDelivr, never Netlify. No token or secret is stored. Host these files as a static site; if GitHub's unauthenticated API is unavailable or rate-limited, a simple error message is shown.
+The repository also contains index.html as a standard HTML alternative. No API token or secret is stored in either launcher.
