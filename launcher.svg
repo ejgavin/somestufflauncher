@@ -2,7 +2,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" style="position:fixed;inset:0;background:#080d12">
   <title>Launcher</title>
   <rect x="0" y="0" width="100" height="100" fill="#080d12"/>
-  <text id="status" x="50" y="50" text-anchor="middle" dominant-baseline="middle" fill="#aab7c2" font-family="system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="3.5">Use ?app=somestuffv2&amp;page=gmes or ?nexus=encoded-Nexus-params.</text>
+  <text id="status" x="50" y="50" text-anchor="middle" dominant-baseline="middle" fill="#aab7c2" font-family="system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="3.5">Loading…</text>
   <script type="application/ecmascript"><![CDATA[
     (() => {
       'use strict';
@@ -85,10 +85,9 @@
       async function launch(key, options) {
         const app = REPOS[key];
         if (!app) throw new Error('Unknown app. Use app=somestuffv2 or nexus=...');
-        showStatus('Checking latest commit…', false);
+        showStatus('Loading…', false);
         const sha = await latestCommit(app);
         const url = makeAppUrl(key, sha, options);
-        showStatus('Opening latest build…', false);
         location.replace(url.href);
       }
 
